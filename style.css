@@ -361,3 +361,41 @@ input[type="range"]::-moz-range-thumb {
 .footer-links a:hover { color: var(--ml-blue-dark); }
 
 @media (max-width: 640px) { .topbar-links { display: none; } }
+
+#rotate-message{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    color:white;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    text-align:center;
+}
+
+.rotate-content{
+    max-width:320px;
+    padding:20px;
+}
+
+.phone-icon{
+    font-size:70px;
+    animation:rotatePhone 1.5s infinite ease-in-out;
+}
+
+@keyframes rotatePhone{
+
+    0%{
+        transform:rotate(0deg);
+    }
+
+    50%{
+        transform:rotate(90deg);
+    }
+
+    100%{
+        transform:rotate(90deg);
+    }
+
+}
