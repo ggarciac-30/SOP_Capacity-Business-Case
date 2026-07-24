@@ -284,3 +284,23 @@ function renderGaleria(data) {
     wrap.appendChild(el);
   });
 }
+
+function checkOrientation() {
+
+    const isMobile = window.innerWidth <= 900;
+    const isPortrait = window.innerHeight > window.innerWidth;
+
+    const overlay = document.getElementById("rotate-message");
+
+    if (isMobile && isPortrait) {
+        overlay.style.display = "flex";
+    } else {
+        overlay.style.display = "none";
+    }
+
+}
+
+window.addEventListener("resize", checkOrientation);
+window.addEventListener("orientationchange", checkOrientation);
+
+checkOrientation();
