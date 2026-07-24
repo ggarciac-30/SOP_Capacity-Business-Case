@@ -383,5 +383,38 @@
   "mix_grande": 48.5,
   "mesas_pequeno": 2,
   "mesas_grande": 2,
-  "throughput_mesa_dia": 400.8
+  "throughput_mesa_dia": 400.8,
+  "simulador_forecast": {
+    "valor_base_m3": 3406.6,
+    "crecimiento_real_pct": 52.1,
+    "dias_horizonte": 30
+  },
+  "galeria_evidencia": [
+    {
+      "titulo": "Capacidad instalada implícita — Python (matplotlib)",
+      "archivo": "assets/charts/chart_capacidad.png",
+      "fuente": "Python",
+      "descripcion": "Quiebre de tendencia detectado el 10-jun-2026, exportado directo del análisis."
+    },
+    {
+      "titulo": "Venta vs. Stock — histórico y forecast — Python (matplotlib)",
+      "archivo": "assets/charts/chart_venta_stock.png",
+      "fuente": "Python",
+      "descripcion": "Divergencia entre venta plana y stock creciente que sustenta el hallazgo de la Pregunta 3."
+    },
+    {
+      "titulo": "Dashboard de capacidad — Power BI",
+      "archivo": "assets/charts/powerbi_capacidad.png",
+      "fuente": "Power BI",
+      "descripcion": "Reemplaza este placeholder con tu captura real del reporte .pbix (Página 1).",
+      "placeholder": true
+    },
+    {
+      "titulo": "Dashboard de staffing y mesas — Power BI",
+      "archivo": "assets/charts/powerbi_staffing.png",
+      "fuente": "Power BI",
+      "descripcion": "Reemplaza este placeholder con tu captura real del reporte .pbix (Página 4).",
+      "placeholder": true
+    }
+  ]
 }

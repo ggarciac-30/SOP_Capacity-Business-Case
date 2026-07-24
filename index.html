@@ -5,206 +5,199 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Capacidad FC MXXX1 — Caso S&OP Mercado Envíos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="grid-overlay" aria-hidden="true"></div>
-
 <nav class="topbar">
-  <div class="topbar-brand"><span class="dot"></span> FC&nbsp;MXXX1 · PANEL DE CAPACIDAD</div>
+  <div class="topbar-brand">
+    <span class="brand-mark">📦</span>
+    <span>Caso S&amp;OP <strong>· Mercado Envíos</strong></span>
+  </div>
   <div class="topbar-links">
-    <a href="#hallazgo-1">Capacidad</a>
-    <a href="#hallazgo-2">Proyección</a>
-    <a href="#hallazgo-3">Forecast</a>
+    <a href="#capacidad">Capacidad</a>
+    <a href="#proyeccion">Proyección</a>
+    <a href="#forecast">Forecast</a>
     <a href="#staffing">Staffing</a>
-    <a href="#metodologia">Metodología</a>
+    <a href="#evidencia">Evidencia</a>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="hero-content">
-    <span class="eyebrow">Caso de negocio · Analista Sr. S&amp;OP · Mercado Envíos</span>
-    <h1>Detecté una caída de capacidad del <span class="amber">16%</span> antes de que se convirtiera en un cuello de botella.</h1>
-    <p class="hero-sub">Análisis de capacidad estática, capacidad dinámica y staffing de un Fulfillment Center real, con datos de 30 días históricos y proyección a 30 días. Python · SQL · Power BI · Excel.</p>
-    <div class="hero-stats">
-      <div class="hstat">
-        <span class="hstat-value" id="heroCap">—</span>
-        <span class="hstat-label">m³ ocupados<br>promedio histórico</span>
-      </div>
-      <div class="hstat">
-        <span class="hstat-value amber" id="heroDeficit">—</span>
-        <span class="hstat-label">inicio de déficit<br>proyectado (caso base)</span>
-      </div>
-      <div class="hstat">
-        <span class="hstat-value green" id="heroHeadcount">—</span>
-        <span class="hstat-label">personas necesarias<br>WK29 (13–19 jul)</span>
-      </div>
+  <div class="hero-text">
+    <span class="pill">Analista Senior S&amp;OP · Fulfillment Center MXXX1</span>
+    <h1>Planeación de capacidad y staffing con datos reales de un FC.</h1>
+    <p>Detecté una caída de capacidad instalada del 16%, proyecté el punto exacto de saturación de espacio y dimensioné el staffing necesario — con Python, SQL y Power BI.</p>
+    <div class="hero-cta">
+      <a href="#capacidad" class="btn btn-primary">Ver hallazgos ↓</a>
+      <a href="#evidencia" class="btn btn-ghost">Ver evidencia técnica</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="stat-value" id="heroCap">—</span>
+      <span class="stat-tag ok">m³ promedio histórico</span>
+    </div>
+    <div class="stat-card warn">
+      <span class="stat-value" id="heroDeficit">—</span>
+      <span class="stat-tag warn">inicio de déficit proyectado</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="heroHeadcount">—</span>
+      <span class="stat-tag ok">personas · WK29</span>
     </div>
   </div>
 </header>
 
 <main>
 
-  <!-- HALLAZGO 1 -->
-  <section class="hallazgo" id="hallazgo-1">
-    <div class="section-head">
-      <span class="eyebrow">Pregunta 1–3</span>
+  <!-- CAPACIDAD -->
+  <section class="block" id="capacidad">
+    <div class="block-head">
+      <span class="eyebrow">01 · Preguntas 1–3</span>
       <h2>La capacidad instalada implícita no es constante</h2>
+      <p>Volumen físico ocupado (dimensiones × stock) cruzado contra el % de ocupación reportado, para derivar la capacidad instalada implícita del FC — que debería ser estable.</p>
     </div>
-    <p class="lede">Calculé el volumen físico ocupado por el stock diario (dimensiones × unidades) y lo crucé contra el % de ocupación reportado para derivar la capacidad instalada implícita del almacén. Debería ser un número estable — el tamaño de un FC no cambia de un día a otro.</p>
 
     <div class="kpi-row">
-      <div class="kpi-card">
-        <span class="kpi-value" id="kpiCapHist">—</span>
-        <span class="kpi-label">m³ ocupados promedio<br>(volumen físico real)</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-value" id="kpiCapInst">—</span>
-        <span class="kpi-label">capacidad instalada<br>implícita (promedio 30d)</span>
-      </div>
-      <div class="kpi-card alert">
-        <span class="kpi-value" id="kpiCV">—</span>
-        <span class="kpi-label">coeficiente de variación<br>(no debería existir)</span>
+      <div class="kpi"><span class="kpi-val" id="kpiCapHist">—</span><span class="kpi-lab">m³ ocupados promedio</span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiCapInst">—</span><span class="kpi-lab">capacidad instalada implícita</span></div>
+      <div class="kpi warn"><span class="kpi-val" id="kpiCV">—</span><span class="kpi-lab">coef. de variación (alerta)</span></div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-wrap"><canvas id="chartCapacidad"></canvas></div>
+      <div class="chip-row">
+        <span class="chip">27-may → 9-jun: estable ~4,300–4,540 m³</span>
+        <span class="chip chip-warn">10-jun → 25-jun: caída sostenida a ~3,780 m³ (−16%)</span>
       </div>
     </div>
 
-    <div class="chart-block">
-      <div class="chart-container">
-        <canvas id="chartCapacidad"></canvas>
-      </div>
-      <div class="chart-annotation">
-        <p><span class="tag stable">27-may → 9-jun</span> Oscilación estable entre 4,300–4,540 m³ — ruido normal.</p>
-        <p><span class="tag alert-tag">10-jun → 25-jun</span> Caída sostenida y monótona hasta ~3,780 m³. <strong>−16% en 15 días</strong>, sin causa identificable en los datos disponibles.</p>
-      </div>
-    </div>
-
-    <div class="assumption-box">
-      <span class="assumption-label">Supuesto declarado</span>
-      <p>Se asume que "% Ocupación" mide ocupación sobre capacidad instalada constante. La caída sugiere una reducción <strong>operativa</strong>, no física — posible bloqueo de racks o mantenimiento. Requiere validación con Warehouse Ops antes de fijar el plan de capacidad.</p>
+    <div class="note">
+      <strong>Supuesto declarado:</strong> el % de ocupación mide sobre capacidad instalada constante. La caída sugiere causa operativa (bloqueo de racks, mantenimiento), no física — requiere validación con Warehouse Ops.
     </div>
   </section>
 
-  <!-- HALLAZGO 2 -->
-  <section class="hallazgo" id="hallazgo-2">
-    <div class="section-head">
-      <span class="eyebrow">Pregunta 2</span>
-      <h2>El déficit de espacio es cuestión de fecha, no de "si"</h2>
+  <!-- PROYECCION + SIMULADOR -->
+  <section class="block alt" id="proyeccion">
+    <div class="block-head">
+      <span class="eyebrow">02 · Pregunta 2</span>
+      <h2>Simulador de escenarios — ¿cuándo se satura el espacio?</h2>
+      <p>Mueve los controles para simular distintos supuestos de capacidad y de crecimiento de stock proyectado, y observa cómo cambia la fecha de déficit en tiempo real.</p>
     </div>
-    <p class="lede">El stock proyectado para julio crece +52% sin que la capacidad se recupere. Mueve el control para ver cómo cambia la fecha de saturación según qué supuesto de capacidad instalada se valide con Operaciones.</p>
 
-    <div class="slider-panel">
-      <label for="capSlider">Capacidad instalada asumida</label>
-      <input type="range" id="capSlider" min="3406" max="4251" value="3780" step="1">
-      <div class="slider-readout">
-        <span id="capValor">3,780</span> m³ →
-        déficit sostenido inicia
-        <span class="amber" id="fechaDeficit">10-jul-2026</span>
+    <div class="simulator card">
+      <div class="sim-control">
+        <label for="capSlider">Capacidad instalada asumida <span class="sim-unit">(m³)</span></label>
+        <input type="range" id="capSlider" min="3406" max="4251" value="3780" step="1">
+        <div class="sim-readout"><span id="capValor">3,780</span> m³</div>
+      </div>
+      <div class="sim-control">
+        <label for="crecSlider">Crecimiento de stock proyectado <span class="sim-unit">(extremo a extremo)</span></label>
+        <input type="range" id="crecSlider" min="0" max="100" value="52" step="1">
+        <div class="sim-readout"><span id="crecValor">52</span>%</div>
+      </div>
+      <div class="sim-result">
+        <span class="sim-result-label">Déficit sostenido inicia</span>
+        <span class="sim-result-value" id="fechaDeficit">10-jul-2026</span>
       </div>
     </div>
 
-    <div class="chart-container">
-      <canvas id="chartProyeccion"></canvas>
+    <div class="card chart-card">
+      <div class="chart-wrap"><canvas id="chartProyeccion"></canvas></div>
     </div>
 
-    <table class="data-table" id="tablaSensibilidad">
-      <thead>
-        <tr><th>Escenario</th><th>Capacidad</th><th>Inicio déficit sostenido</th><th>Faltante al 25-jul</th></tr>
-      </thead>
-      <tbody></tbody>
+    <table class="data-table">
+      <thead><tr><th>Escenario</th><th>Capacidad</th><th>Inicio déficit sostenido</th><th>Faltante al 25-jul</th></tr></thead>
+      <tbody id="tablaSensibilidad"></tbody>
     </table>
   </section>
 
-  <!-- HALLAZGO 3 -->
-  <section class="hallazgo" id="hallazgo-3">
-    <div class="section-head">
-      <span class="eyebrow">Preguntas 3–4</span>
-      <h2>Cuatro modelos de forecast, un ganador con evidencia</h2>
+  <!-- FORECAST -->
+  <section class="block" id="forecast">
+    <div class="block-head">
+      <span class="eyebrow">03 · Preguntas 3–4</span>
+      <h2>Cuatro modelos de forecast, comparados con backtesting</h2>
+      <p>Promedio Simple, Media Móvil, Suavización Exponencial Simple y Doble (Holt) — validados contra los últimos 7 días reales, no ajustados al histórico completo.</p>
     </div>
-    <p class="lede">Comparé Promedio Simple, Media Móvil, Suavización Exponencial Simple y Suavización Exponencial Doble (Holt) con backtesting sobre los últimos 7 días — no ajuste directo, que sobreestima a todos por igual.</p>
 
     <div class="two-col">
-      <div class="chart-container small">
-        <canvas id="chartModelos"></canvas>
-      </div>
-      <div class="model-table-wrap">
-        <table class="data-table" id="tablaModelos">
+      <div class="card chart-card"><div class="chart-wrap small"><canvas id="chartModelos"></canvas></div></div>
+      <div class="card table-card">
+        <table class="data-table compact">
           <thead><tr><th>Modelo</th><th>MAE</th></tr></thead>
-          <tbody></tbody>
+          <tbody id="tablaModelos"></tbody>
         </table>
-        <p class="fine-print">Holt sobreajustó una tendencia inexistente en el histórico y extrapoló un crecimiento artificial. SES, sin componente de tendencia, ganó por ser fiel al patrón real: nivel estable con ruido.</p>
+        <p class="fine-print">Holt sobreajustó una tendencia inexistente y extrapoló crecimiento artificial. SES ganó por ser fiel al patrón real: nivel estable con ruido.</p>
       </div>
     </div>
 
-    <div class="chart-container">
-      <canvas id="chartVentaStock"></canvas>
+    <div class="card chart-card">
+      <div class="chart-wrap"><canvas id="chartVentaStock"></canvas></div>
     </div>
-    <div class="assumption-box insight">
-      <span class="assumption-label">Insight</span>
-      <p>El forecast de venta sale <strong>plano</strong> (~1,339 u/día) mientras el stock proyectado <strong>crece +52%</strong>. Esta divergencia es la causa raíz del faltante de capacidad: el espacio se satura por acumulación de inventario, no por mayor rotación de venta.</p>
+    <div class="note note-insight">
+      <strong>Insight:</strong> el forecast de venta sale plano (~1,339 u/día) mientras el stock proyectado crece +52%. Esta divergencia es la causa raíz del faltante de capacidad: el espacio se satura por acumulación de inventario, no por mayor rotación.
     </div>
   </section>
 
   <!-- STAFFING -->
-  <section class="hallazgo" id="staffing">
-    <div class="section-head">
-      <span class="eyebrow">Preguntas 4–8</span>
+  <section class="block alt" id="staffing">
+    <div class="block-head">
+      <span class="eyebrow">04 · Preguntas 4–8</span>
       <h2>De productividad histórica a dotación de personal y mesas</h2>
     </div>
 
     <div class="kpi-row">
-      <div class="kpi-card">
-        <span class="kpi-value" id="kpiProdB">—</span>
-        <span class="kpi-label">unidades/hora-hombre<br>(productividad histórica)</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-value" id="kpiHeadcount">—</span>
-        <span class="kpi-label">personas necesarias<br>WK29 (13–19 jul)</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-value" id="kpiHorasHombre">—</span>
-        <span class="kpi-label">horas-hombre<br>requeridas en WK29</span>
-      </div>
+      <div class="kpi"><span class="kpi-val" id="kpiProdB">—</span><span class="kpi-lab">unidades/hora-hombre</span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiHeadcount">—</span><span class="kpi-lab">personas · WK29</span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiHorasHombre">—</span><span class="kpi-lab">horas-hombre WK29</span></div>
     </div>
 
     <div class="two-col">
-      <div class="mesa-card">
-        <span class="mesa-icon">▢</span>
-        <span class="mesa-value" id="mesaPequeno">—</span>
-        <span class="mesa-label">Mesas · Producto Pequeño</span>
-        <span class="mesa-detail" id="mixPequeno">— del volumen</span>
+      <div class="mesa-card card">
+        <span class="mesa-emoji">📥</span>
+        <span class="mesa-val" id="mesaPequeno">—</span>
+        <span class="mesa-lab">Mesas · Producto Pequeño</span>
+        <span class="mesa-mix" id="mixPequeno">—</span>
       </div>
-      <div class="mesa-card">
-        <span class="mesa-icon">▣</span>
-        <span class="mesa-value" id="mesaGrande">—</span>
-        <span class="mesa-label">Mesas · Producto Grande</span>
-        <span class="mesa-detail" id="mixGrande">— del volumen</span>
-      </div>
-    </div>
-
-    <div class="slider-panel">
-      <label for="turnoSlider">Horas de turno por mesa (sensibilidad)</label>
-      <input type="range" id="turnoSlider" min="6" max="12" value="8" step="1">
-      <div class="slider-readout">
-        <span id="turnoValor">8</span> horas →
-        <span id="mesasResultado">2 mesas Pequeño / 2 mesas Grande</span>
+      <div class="mesa-card card">
+        <span class="mesa-emoji">📦</span>
+        <span class="mesa-val" id="mesaGrande">—</span>
+        <span class="mesa-lab">Mesas · Producto Grande</span>
+        <span class="mesa-mix" id="mixGrande">—</span>
       </div>
     </div>
 
-    <div class="assumption-box">
-      <span class="assumption-label">Supuestos declarados</span>
-      <p>Sin clasificación de tamaño en los datos originales — se definió el corte en la <strong>mediana del volumen unitario</strong> (~0.026 m³). Productividad histórica aplicada por igual a ambos tamaños. Jornada semanal de 48h/persona.</p>
+    <div class="simulator card">
+      <div class="sim-control full">
+        <label for="turnoSlider">Horas de turno por mesa <span class="sim-unit">(sensibilidad)</span></label>
+        <input type="range" id="turnoSlider" min="6" max="12" value="8" step="1">
+        <div class="sim-readout"><span id="turnoValor">8</span> horas → <span id="mesasResultado">2 / 2 mesas</span></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Supuestos:</strong> sin clasificación de tamaño en los datos — corte en la mediana del volumen unitario (~0.026 m³). Productividad histórica aplicada por igual a ambos tamaños. Jornada semanal de 48h/persona.
     </div>
   </section>
 
-  <!-- METODOLOGÍA -->
-  <section class="hallazgo" id="metodologia">
-    <div class="section-head">
-      <span class="eyebrow">Metodología</span>
+  <!-- GALERIA DE EVIDENCIA -->
+  <section class="block" id="evidencia">
+    <div class="block-head">
+      <span class="eyebrow">05 · Evidencia técnica</span>
+      <h2>Capturas del análisis en Python y Power BI</h2>
+      <p>Imágenes exportadas directamente del análisis — reemplaza los placeholders de Power BI con tus propias capturas.</p>
+    </div>
+    <div class="gallery" id="galeria"></div>
+  </section>
+
+  <!-- METODOLOGIA -->
+  <section class="block alt" id="metodologia">
+    <div class="block-head">
+      <span class="eyebrow">06 · Metodología</span>
       <h2>Cómo se construyó cada número</h2>
     </div>
-    <p class="lede">Un extracto representativo del pipeline en Python. Notebook completo y datos en el repositorio.</p>
     <pre class="code-block"><code>data_1["VOLUMEN_UNITARIO_M3"] = (
     data_1["ITE_LENGTH (cm)"] * data_1["ITE_WIDTH (cm)"] * data_1["ITE_HEIGHT (cm)"]
 ) / 1_000_000
@@ -230,7 +223,7 @@ data_2["M3_PROYECTADOS"] = data_2["Stock (Units)"] * factor_m3_por_unidad</code>
 </main>
 
 <footer class="site-footer">
-  <p>Caso de negocio resuelto de forma independiente · Análisis completo, supuestos y código en el repositorio de GitHub.</p>
+  <p>Caso de negocio resuelto de forma independiente. Análisis completo, supuestos y código en el repositorio.</p>
   <div class="footer-links">
     <a href="#" target="_blank" rel="noopener">Ver repositorio →</a>
     <a href="#" target="_blank" rel="noopener">LinkedIn</a>
